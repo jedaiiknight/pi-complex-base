@@ -4,6 +4,9 @@ Written 29 December 2026. Sources searched on 28 and 29 December: OpenAlex (seve
 lists of works citing three key papers), SciSpace, Consensus and the web. Papers marked "(not read in full)" were
 read as abstracts or catalogue records only.
 
+Status: unreviewed. This review was made with automatic search tools and has not been checked by anyone other
+than its author. It can have missed work (section 7 says where it did not look).
+
 ## The short version
 
 1. **Far digits of π in a complex base: nothing found.** No paper, preprint or program extracts digits of any
