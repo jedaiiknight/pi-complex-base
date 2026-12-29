@@ -23,6 +23,7 @@ This repository holds the programs, the saved sums of the far runs, and a write-
 | 10,000,000,000 | 200323100132422333444134 | run started one position earlier |
 | 100,000,000,000 | 140412020204434204111140 | run started 13 positions later, different program |
 | 1,000,000,000,000 | 012111041433322320044002 | run started 13 positions later on two machines, compared piece by piece |
+| 10,000,000,000,000 | 311143321042203123343213 | run started 13 positions later on two machines, compared piece by piece |
 
 The expansion begins 4.33043222224133123311233324222…
 
@@ -46,6 +47,8 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | `pi_bench.py` | Speed benchmark and hardware check: recomputes published pieces and compares the sums. |
 | `complex_base_pi_check.py`, `gbbp.c` | The original checks of the formulas and of the extraction at positions below 2^30. |
 | `complex_base_digit_stats.py` | Digit statistics for a related constant in base −3 + i. |
+| `results/pi_1e13_run1_sums.txt` | Sums of the run for position 10,000,000,000,000 (an Apple-silicon Mac), in groups of twenty pieces of 10^10 terms. |
+| `results/pi_1e13_run2_sums.txt` | Sums of the run for position 10,000,000,000,013: single pieces from the cloud machine below k = 4,200,000,000,001, groups of twenty pieces from the Mac above. |
 | `results/pi_1e12_run1_sums.txt` | Per-piece sums of the run for position 1,000,000,000,000. |
 | `results/pi_1e12_run2_sums.txt` | Sums of the run for position 1,000,000,000,013: single pieces from the cloud machine below k = 466,000,000,001, groups of ten pieces from a Mac above. |
 | `results/pi_1e11_run1_sums.txt`, `results/pi_1e11_run2_sums.txt` | The same for positions 100,000,000,000 and 100,000,000,013. |
@@ -58,9 +61,10 @@ Needs Python 3 with mpmath and a C compiler (gcc or clang).
 python3 complex_base_far.py 1000000000 --spot 20
 python3 complex_base_far.py 1000000000013 --state run2.state
 python3 compare_runs.py results/pi_1e12_run1_sums.txt 1000000000000 results/pi_1e12_run2_sums.txt 1000000000013
+python3 compare_runs.py results/pi_1e13_run1_sums.txt 10000000000000 results/pi_1e13_run2_sums.txt 10000000000013
 ```
 
-The first line takes a few seconds and prints the digits from position 1,000,000,000 with a spot check. The second is a full run at 10^12, about 2 hours on two cores with AVX-512 IFMA; it can be stopped and restarted. The third repeats the piece-by-piece confirmation of the 10^12 result from the saved sums.
+The first line takes a few seconds and prints the digits from position 1,000,000,000 with a spot check. The second is a full run at 10^12, about 2 hours on two cores with AVX-512 IFMA; it can be stopped and restarted. The third and fourth repeat the piece-by-piece confirmation of the 10^12 and 10^13 results from the saved sums; each takes a second.
 
 Positions must be below 2^44 for the fast program.
 

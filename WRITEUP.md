@@ -4,7 +4,7 @@
 
 ## Summary
 
-π has a BBP-type series in the single Gaussian-integer base β = −2 + i, with Gaussian-integer numerators of period 4. Base −2 + i is a canonical number system with the digits 0 to 4, so the digits of π in that base can be computed at a far position without computing the earlier ones. The digit at position 1,000,000,000,000 after the radix point is 0, confirmed by a second run started 13 positions later on two different machines.
+π has a BBP-type series in the single Gaussian-integer base β = −2 + i, with Gaussian-integer numerators of period 4. Base −2 + i is a canonical number system with the digits 0 to 4, so the digits of π in that base can be computed at a far position without computing the earlier ones. The digit at position 10,000,000,000,000 after the radix point is 3, confirmed by a second run started 13 positions later on two different machines.
 
 Two related constants have series of the same kind. One is −½ log 2 − iπ/4 in base −2 + i, which is close to a series already in Zudilin’s 2024 note. The other is log(5√2/9) − iπ/4 in base −3 + i, which uses the digits 0 to 9; its first 104,857,600 digits pass the same frequency tests as the decimal digits of π.
 
@@ -93,6 +93,10 @@ Every check passed for all three constants. Each far position was confirmed by a
 | The same two runs piece by piece: each range of k in the second run must equal β^13 times that range in the first | All 266 pieces agree, covering the whole sum; largest difference 1.7 × 10^−20 |
 | Five pieces of that second run computed on both machines, by the integer build and the floating-point build | Agree to 3.3 × 10^−27 |
 | 200 random stretches of 100,000 values of k in the first of those runs, recomputed by the slow routine | Largest difference 6.6 × 10^−30 |
+| π at position 10,000,000,000,000 (an Apple-silicon Mac) against a run started 13 positions later (the cloud machine for k below 4.2 × 10^12, the Mac above) | 30 of 30 overlapping digits agree |
+| The same two runs piece by piece | All 50 pieces agree, covering the whole sum; largest difference 2.9 × 10^−24 |
+| Thirteen stretches of 2 × 10^11 values of k in that second run computed on both machines, by the integer build and the floating-point build | Agree to 1.1 × 10^−23 |
+| 200 random stretches of 100,000 values of k at each of those two positions, recomputed by the slow routine | Largest difference 9.3 × 10^−33 on the Mac and 8.2 × 10^−30 on the cloud machine |
 
 The expansions begin as follows, with the integer part before the point.
 
@@ -102,7 +106,7 @@ The expansions begin as follows, with the integer part before the point.
 | −½ log 2 − iπ/4 in base −2 + i | 133.24121013104133012021444100202… | 330324341241101133221422 |
 | log(5√2/9) − iπ/4 in base −3 + i | 157.38067184801972771775886797184… | 996668443839753488870337 |
 
-On two cores of a cloud machine (Intel Xeon at 2.6 GHz with AVX-512 IFMA), the sum for position 1,000,000,000 took 4 to 5 minutes with the first program, gbbp.c, and takes 5 seconds with gbbp4.c. Position 100,000,000,000 took 11 minutes and position 1,000,000,000,000 took 1 hour 56 minutes. The confirmation run for the latter took 62 minutes, shared between the cloud machine and four cores of an Apple-silicon Mac. gbbp.c is limited to positions below 2^30 and gbbp4.c to positions below 2^44.
+On two cores of a cloud machine (Intel Xeon at 2.6 GHz with AVX-512 IFMA), the sum for position 1,000,000,000 took 4 to 5 minutes with the first program, gbbp.c, and takes 5 seconds with gbbp4.c. Position 100,000,000,000 took 11 minutes and position 1,000,000,000,000 took 1 hour 56 minutes. The confirmation run for the latter took 62 minutes, shared between the cloud machine and four cores of an Apple-silicon Mac. Position 10,000,000,000,000 took 10 hours 48 minutes on an Apple-silicon Mac mini; its confirmation run took about 9 hours on the cloud machine for k below 4.2 × 10^12 and about 6 hours on the Mac for the rest. gbbp.c is limited to positions below 2^30 and gbbp4.c to positions below 2^44.
 
 For π in base −2 + i the far positions computed so far are these.
 
@@ -113,6 +117,7 @@ For π in base −2 + i the far positions computed so far are these.
 | 10,000,000,000 | 200323100132422333444134 | Run started one position earlier |
 | 100,000,000,000 | 140412020204434204111140 | Run started 13 positions later with a different program |
 | 1,000,000,000,000 | 012111041433322320044002 | Run started 13 positions later on two machines, compared piece by piece |
+| 10,000,000,000,000 | 311143321042203123343213 | Run started 13 positions later on two machines, compared piece by piece |
 
 ## Digit statistics
 
@@ -163,7 +168,7 @@ Novelty is not established. Zudilin’s note has the single-base series for 2 lo
 
 ## How to reproduce
 
-Seven files reproduce every number above. `complex_base_pi_check.py` (Python 3 with mpmath) and `gbbp.c` (any C compiler with 128-bit integers, such as gcc) cover the formulas and the extraction at positions below 2^30. `complex_base_far.py` with `gbbp4.c` and `gbbp3.c` does the far positions, and compare\_runs.py checks two such runs against each other piece by piece. gbbp4.c has builds for AVX-512 IFMA, for ARM processors such as Apple silicon, and for any other 64-bit machine. `complex_base_digit_stats.py` (Python 3 with gmpy2, numpy and scipy) recomputes the digit statistics: `python3 complex_base_digit_stats.py 17` gives all 104,857,600 digits in about 20 minutes.
+Seven files reproduce every number above. `complex_base_pi_check.py` (Python 3 with mpmath) and `gbbp.c` (any C compiler with 128-bit integers, such as gcc) cover the formulas and the extraction at positions below 2^30. `complex_base_far.py` with `gbbp4.c` and `gbbp3.c` does the far positions, and compare\_runs.py checks two such runs against each other piece by piece. gbbp4.c has builds for AVX-512 IFMA, for ARM processors such as Apple silicon, and for any other 64-bit machine. `complex_base_digit_stats.py` (Python 3 with gmpy2, numpy and scipy) recomputes the digit statistics: `python3 complex_base_digit_stats.py 17` gives all 104,857,600 digits in about 20 minutes. pi\_bench.py uses the saved sums as a speed benchmark and hardware check.
 
 1. `python3 complex_base_pi_check.py` runs the series, digit-reader, extraction and base-5 precision checks for all three constants in a few seconds.
 2. `python3 complex_base_pi_check.py 10000000` also compiles `gbbp.c` and extracts digits from position 10,000,000 for each constant, with the one-position overlap check. That run printed 24 checks, 0 failed.
