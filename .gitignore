@@ -1,0 +1,14 @@
+# compiled programs
+gbbp
+gbbp3
+gbbp3s
+gbbp4
+gbbp4s
+*.o
+
+# state files of runs in progress
+*.state
+
+# Python
+__pycache__/
+*.pyc
