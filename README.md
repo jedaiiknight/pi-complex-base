@@ -33,6 +33,7 @@ The expansion begins 4.33043222224133123311233324222…
 - **Not expert-checked.** The write-up argues that this series is the only one of its kind in base −2 + i for every period up to 1,000. That argument has not been checked by an expert. A separate note, `UNIQUENESS.md`, gives a proof for every period; no expert has checked it either.
 - **No ordinary digits.** None of this gives base-5 or decimal digits of π. The write-up explains why.
 - **Base 10: a claim, not a result.** `BASE10.md` argues that π has no formula of this kind (BBP type, degree 1) in any power-of-ten base, with any period. Its first four theorems were checked case by case; its general theorem was found on 29 December 2026 and no expert has read it. An independent check by a second AI instance the same day found no error in the proofs and seven small slips, which are corrected. That is not an expert's reading.
+- **Whole-digit steps, every base: a short claimed theorem.** `WHOLE_STEPS.md` argues that with whole-digit steps no base from 3 up has a formula of this kind for π, or for π times any algebraic number. The proof is half a page and uses the tool of the 2004 paper of Borwein, Galway and Borwein. It is unreviewed and may well be known.
 
 Corrections and pointers to earlier work are welcome: please open an issue.
 
@@ -46,6 +47,8 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | `PRIOR_WORK.md` | Unreviewed note: the earlier work that was found, what is new here and what is not. |
 | `BASE10.md` | Unreviewed note: why π has no BBP-type formula of degree 1 in base 10 with period up to 100, and a claimed proof for every period. |
 | `base10_check.py` | Computer checks for `BASE10.md` (needs sympy, mpmath and numpy; a minute or two). |
+| `WHOLE_STEPS.md` | Unreviewed note: with whole-digit steps, no base from 3 up has a BBP-type formula of degree 1 for π or for an algebraic multiple of π. |
+| `relation_search.py` | Search by lattice reduction for relations among the logarithms behind such formulas, in any base. The check quoted in `WHOLE_STEPS.md` and at the end of `BASE10.md` (needs python-flint, mpmath and numpy). |
 | `uniqueness_check.py` | Computer checks for `UNIQUENESS.md`. |
 | `complex_base_far.py` | Driver for far positions. Compiles the C program, splits the sum into pieces, keeps a state file so a run can resume, prints the digits. |
 | `gbbp4.c` | The fast program for base −2 + i. Three builds from one file: AVX-512 IFMA; ARM (Apple silicon) in double precision with fused multiply-adds; any other 64-bit machine. Includes a slow reference routine (`ref`). |

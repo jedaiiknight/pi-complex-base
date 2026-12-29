@@ -443,7 +443,7 @@ A later search by lattice reduction (LLL on the real and imaginary parts of πi 
 (33, 66), (36, 72), (37, 111) and (45, 90), in each of which the roots of unity of order dividing M include
 all of E(n), nor for (n, M) = (2, 80), (2, 120), (4, 80), (6, 120), (8, 40), (10, 40), (20, 80) and (40, 40),
 where √10 lies in the field. A relation that it missed would need a coefficient vector longer than 7 · 10^15.
-The search program is not yet in this repository.
+The search program is `relation_search.py`.
 
 ## 9. References
 
