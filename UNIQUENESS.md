@@ -4,13 +4,11 @@ Status: worked out and written down on 29 December 2026. The proof is elementary
 theorem (Baker's). Its ingredients were checked by computer (`uniqueness_check.py`, section 5). It has not been
 read by anyone other than its author.
 
-The check script uniqueness_check.py is not in this repository yet.
-
 The method is the one Borwein, Borwein and Galway used for whole-number bases: look at the prime factors of
 the numbers b^m − ζ and find, for each, a prime that occurs nowhere else. Their paper closes with a list of
 open questions; two of them are whether a criterion of this kind can be had for Gaussian integers, and whether
 allowing a Gaussian-integer base would give cleaner results. In the base −2 + i both work out, as shown here.
-(That list was read through an automatic summary of the paper; check its wording against the original.)
+(These are its research problems (7) and (9).)
 
 ## 1. Statement
 

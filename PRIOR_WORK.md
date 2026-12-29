@@ -16,6 +16,9 @@ than its author. It can have missed work (section 7 says where it did not look).
 3. **The fast method is not ours.** Grouping a digit-extraction sum by prime powers was published in November
    2026 for binary formulas. We arrived at it independently a month later; the Gaussian-integer version is new.
 4. **Uniqueness of the formula appears to be new**, and is proved with the 2004 paper's own method.
+5. **Base 10.** The 2004 paper's theorem on π covers one family of formulas, and its last-but-one research
+   problem is the general case. BASE10.md proves several cases for base 10 and claims the general one. That
+   claim is one day old and unreviewed (section 6).
 
 ## 1. Digit extraction and complex bases
 
@@ -108,29 +111,27 @@ Added 29 December 2026, after a second sweep (OpenAlex with ten wordings, the 29
 Consensus, SciSpace, the web).
 
 - What [Borwein 2004](https://doi.org/10.4153/CJM-2004-041-2) proves is narrower than it is usually quoted.
-  Its theorem on π excludes, for a whole-number base b > 2 that is not a proper power, formulas that are rational
-  combinations of the generators arctan(−b^(−m)). Its closing list of problems leaves open the general case
-  "with roots of unity and b^(1/n)" (its item 10), the passage to bases in Z[i] (item 9) and a Zsigmondy
-  criterion for Q[i] (item 7). These statements were read through an automatic summary of the PDF and need
-  checking against the paper before they are quoted.
-- Later surveys state the result more broadly, as if every degree-1 formula for π outside the powers of 2 were
-  excluded: Bailey's compendium of BBP-type formulas (April 2023 edition,
-  [davidhbailey.com](https://www.davidhbailey.com//dhbpapers/bbp-formulas.pdf); not read in full) and
-  [Mendonça 2012](https://doi.org/10.48550/arxiv.1209.2348) (not read in full). MathWorld keeps the
-  restriction to Machin-type formulas.
-- The sweep found no proof of the general degree-1 statement since 2004. The nearest items are self-published
-  2026 notes by D. Kulik, which describe the zero relations of a "frame" (b, N) through multiplicative relations
-  among the numbers 1 − 1/α, α a root of x^N − b, and report excluding frames by factoring
+  Its Theorem 7 says that for a whole-number base b > 2 that is not a proper power there is no Q-linear b-ary
+  Machin-type BBP arctangent formula for π, that is, π is not a rational combination of the numbers
+  Im ln(b^m − i). Its closing research problems leave open the general case: problem (10) asks whether the
+  techniques can decide when a constant is a linear combination of the numbers L(1, b^m, n, j), which involve
+  roots of unity and b^(1/n) together; problem (9) asks about bases in Z[i]; problem (7) points to Zsigmondy's
+  theorem for number fields as a tool. (Read in the paper itself on 29 December.)
+- Later surveys state the result more broadly. Bailey's compendium of BBP-type formulas (edition of 8 April
+  2023, [davidhbailey.com](https://www.davidhbailey.com//dhbpapers/bbp-formulas.pdf)) says in its introduction
+  that the 2004 paper showed there are no degree-1 BBP-type formulas for π other than those whose base is a
+  power of two. [Mendonça 2012](https://doi.org/10.48550/arxiv.1209.2348) (not read in full) is similar.
+  MathWorld keeps the restriction to Machin-type formulas.
+- The sweep found no proof of the general degree-1 statement since 2004. The nearest item is a self-published
+  2026 note by D. Kulik, which describes the zero relations of a "frame" (b, N) through multiplicative
+  relations among the numbers 1 − 1/α, α a root of x^N − b, and reports excluding frames by factoring
   ([SciSpace record](https://scispace.com/papers/the-reader-and-the-frame-the-annihilator-lattice-of-the-lvnka6r6uc2c?utm_source=claude&utm_medium=tool);
-  not read in full).
-- What this project's method gives was written out on 29 December 2026 in a separate note (BASE10.md, not
-  in this repository yet; unreviewed). For base 10 with denominators k and numerators of any period, no formula
-  for π exists, because every 10^d − 1 has a primitive prime divisor and such a prime separates the factors
-  10 − ζ. For base 10 itself with any period n (roots of unity of order n only) none exists either, by an
-  argument with absolute values. With roots of the base (denominators nk + j in base 10^m) the same holds for
-  every period up to 100 and for infinitely many others; the general case, the 2004 paper's item 10, is open.
-  The obstacle is the primes p that divide n to a high enough power, where valuations do not separate the
-  factors.
+  not read in full; the record has since been removed from the repository where it was posted).
+- What this project's method gives is written out in BASE10.md (29 December 2026, unreviewed). Proved there
+  with full details and checked case by case: for base 10, π has no formula of BBP type with denominators k
+  (any period), none with denominators nk + j in base 10 itself (any n), and none in base 10^m with period up
+  to 100. Claimed there, with a proof found the same day and not yet read by anyone else: none for any power
+  of ten and any period, which would settle problem (10) of the 2004 paper for b = 10 and the constant π.
 - Related: Zudilin's 2024 note began as a version for bases 5 and 10 and was revised to base 5 alone
   ([Zudilin 2024](https://doi.org/10.48550/arXiv.2409.10097)).
 
@@ -140,6 +141,6 @@ Consensus, SciSpace, the web).
   here on 29 December), and none of mailing lists or forums beyond what a web search returns.
 - Two Zenodo items were found but not opened: the full text of Dagli 2026 and a record titled "Nest, Run, Fold:
   The Form of the BBP Digit Machine" (October 2026).
-- Smith's post was read through an automatic summary of the page, Basu's repository directly, and the 2004
-  paper through an automatic summary of its PDF. Exact wording and numbers from those two summaries should be
-  checked against the originals before they are quoted.
+- Smith's post was read through an automatic summary of the page, so exact wording and numbers from it should
+  be checked against the original before they are quoted. Basu's repository, the 2004 paper and Bailey's
+  compendium were read directly.
