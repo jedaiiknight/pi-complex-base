@@ -43,6 +43,7 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | `gbbp4.c` | The fast program for base −2 + i. Three builds from one file: AVX-512 IFMA; ARM (Apple silicon) in double precision with fused multiply-adds; any other 64-bit machine. Includes a slow reference routine (`ref`). |
 | `gbbp3.c` | The program for base −3 + i, and an older path for base −2 + i. |
 | `compare_runs.py` | Compares two runs at shifted positions piece by piece. |
+| `pi_bench.py` | Speed benchmark and hardware check: recomputes published pieces and compares the sums. |
 | `complex_base_pi_check.py`, `gbbp.c` | The original checks of the formulas and of the extraction at positions below 2^30. |
 | `complex_base_digit_stats.py` | Digit statistics for a related constant in base −3 + i. |
 | `results/pi_1e12_run1_sums.txt` | Per-piece sums of the run for position 1,000,000,000,000. |
@@ -62,6 +63,16 @@ python3 compare_runs.py results/pi_1e12_run1_sums.txt 1000000000000 results/pi_1
 The first line takes a few seconds and prints the digits from position 1,000,000,000 with a spot check. The second is a full run at 10^12, about 2 hours on two cores with AVX-512 IFMA; it can be stopped and restarted. The third repeats the piece-by-piece confirmation of the 10^12 result from the saved sums.
 
 Positions must be below 2^44 for the fast program.
+
+## Benchmark and hardware check
+
+```
+python3 pi_bench.py
+```
+
+This compiles the program, checks the fast code against the slow reference routine, then recomputes one piece of the 10^12 run (2,000,000,000 terms) and compares it with the published sum. It prints the speed in million terms per second and PASS or FAIL. One wrong term changes a piece's sum by at least 10^-12, so a faulty processor or memory chip shows up as a mismatch.
+
+`python3 pi_bench.py --minutes 30` keeps testing random pieces for half an hour, as a burn-in test. `--threads N` sets the number of threads. It needs Python 3 and a C compiler, and no Python packages. The first piece is the same on every machine, so speeds can be compared.
 
 ## Credit
 
