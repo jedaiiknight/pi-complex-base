@@ -30,7 +30,7 @@ The expansion begins 4.33043222224133123311233324222…
 ## Status
 
 - **Not known to be new.** The closest work found is Zudilin's 2024 note [A BBP-style computation for π in base 5](https://arxiv.org/abs/2409.10097), which has a single-base series for 2 log 2 + iπ in powers of 1/(1 − 2i). A literature search found neither this logarithm-free series for π nor digit extraction in a Gaussian-integer base, but that does not establish novelty.
-- **Not expert-checked.** The write-up argues that this series is the only one of its kind in base −2 + i for every period up to 1,000. That argument has not been checked by an expert.
+- **Not expert-checked.** The write-up argues that this series is the only one of its kind in base −2 + i for every period up to 1,000. That argument has not been checked by an expert. A separate note, `UNIQUENESS.md`, gives a proof for every period; no expert has checked it either.
 - **No ordinary digits.** None of this gives base-5 or decimal digits of π. The write-up explains why.
 
 Corrections and pointers to earlier work are welcome: please open an issue.
@@ -40,6 +40,9 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | File | What it does |
 | --- | --- |
 | `WRITEUP.md` | The formulas, the proof, the method, every check, related work and open questions. |
+| `UNIQUENESS.md` | Unreviewed note: a proof that the formula for π is the only one of its kind in base −2 + i, for numerators of any period. |
+| `ERROR_BOUNDS.md` | Unreviewed note: why the printed digits are right. Error bounds for the programs, including faster ones that are not in this repository yet. |
+| `PRIOR_WORK.md` | Unreviewed note: the earlier work that was found, what is new here and what is not. |
 | `complex_base_far.py` | Driver for far positions. Compiles the C program, splits the sum into pieces, keeps a state file so a run can resume, prints the digits. |
 | `gbbp4.c` | The fast program for base −2 + i. Three builds from one file: AVX-512 IFMA; ARM (Apple silicon) in double precision with fused multiply-adds; any other 64-bit machine. Includes a slow reference routine (`ref`). |
 | `gbbp3.c` | The program for base −3 + i, and an older path for base −2 + i. |
