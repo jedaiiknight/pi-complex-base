@@ -1,5 +1,7 @@
 # Digits of π in the complex base −2 + i
 
+**David Layton** · first published 28 December 2026
+
 π has a BBP-type series in the single Gaussian-integer base β = −2 + i:
 
 ```math
@@ -64,8 +66,6 @@ Positions must be below 2^44 for the fast program.
 ## Credit
 
 By David Layton. The mathematics, code and computations were produced by Claude, an AI model made by Anthropic, under his direction.
-
-First published 28 December 2026.
 
 ## License
 
