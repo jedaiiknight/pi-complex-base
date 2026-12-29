@@ -241,6 +241,32 @@ def rank_check(n, D, js, rng):       # numerical cross-check: the equations of L
     return worst, len(W)
 
 
+def rank_check_aur(n, D, js, rng):   # the same when sqrt(10) lies in the field: classes mod n/2, automorphisms (a, c) with (-1)^c = chi(a)
+    import numpy as np
+    from math import lcm
+    L = lcm(*D)
+    W = sorted({(u * (L // d)) % L for d in D for u in range(d) if gcd(u, d) == 1})
+    W2 = sorted(set(W) | {w + L for w in W})            # square roots of the members of Omega: exp(2 pi i w'/(2L))
+    mod, half = n * L, n // 2
+    chi = lambda a: 1 if a % 40 in (1, 3, 9, 13, 27, 31, 37, 39) else -1
+    units = [a for a in rng.sample(range(1, mod), min(mod - 1, 60 * len(W2) + 600)) if gcd(a, mod) == 1][:8 * len(W2) + 16]
+    t = np.arange(-28, 29)
+    worst = 1.0
+    for j in js:
+        rows = []
+        for a in units:
+            r = (j * pow(a, -1, half)) % half
+            k = r + half * t
+            k = k[k != 0]
+            wt = 1.0 / (np.abs(k) * 10.0 ** (np.abs(k) / n))
+            tw = np.exp(-2j * np.pi * (k % n) / n) if chi(a) == -1 else np.ones(len(k))
+            ph = np.exp(2j * np.pi * ((a * k[:, None] * np.array(W2)[None, :]) % mod) / mod)
+            rows.append(((wt * tw)[:, None] * ph).sum(axis=0))
+        sv = np.linalg.svd(np.array(rows), compute_uv=False)
+        worst = min(worst, sv[-1] / sv[0])
+    return worst, len(W2)
+
+
 def part_e(nmax=1000000, nrank=400):
     import random
     from sympy import totient
@@ -272,6 +298,8 @@ def part_e(nmax=1000000, nrank=400):
         halves[d] = st
         ok &= min(st) / (d * (1 + d) ** 0.5) >= 6
         print(f"  Aurifeuillean factors of Phi_{d}(10): {hs[0]} x {hs[1]}; smaller one / (d sqrt(1 + d)) = {min(st) / (d * (1 + d) ** 0.5):.3g}")
+    print("  orders that can be blocked through an Aurifeuillean factor (even n) for some n <=", nmax, ":",
+          [(d, [x for x in st if x <= nmax]) for d, st in halves.items() if min(st) <= nmax])
     halves = {d: [x for x in st if x <= nmax] for d, st in halves.items()}
     cand = sorted({m for d, ps in table for m in range(ps, nmax + 1, ps)} |
                   {m for d, st in halves.items() for x in st for m in range(x, nmax + 1, x) if m % 2 == 0})
@@ -293,7 +321,7 @@ def part_e(nmax=1000000, nrank=400):
         D = entangled(n, table, halves)
         from math import lcm
         if n % 2 == 0 and (n * lcm(*D)) % 40 == 0:
-            continue                                       # the paired equations of that case are not cross-checked here
+            continue                                       # that case is cross-checked separately below
         js = [j for j in range(1, n) if gcd(j, n) == 1]
         w, m = rank_check(n, D, js, rng)
         cnt += len(js)
@@ -301,6 +329,20 @@ def part_e(nmax=1000000, nrank=400):
             low, wn = w, n
     ok &= low > 1e-6
     print(f"  cross-check for n <= {nrank}: {cnt} systems (one per faithful j); smallest ratio of singular values {low:.3e} (n = {wn}); all of full rank: {low > 1e-6}")
+    lowa, cnta, wna = 1.0, 0, None
+    for n in [m for m in cand if m <= 1000]:
+        D = entangled(n, table, halves)
+        from math import lcm
+        if not (n % 2 == 0 and (n * lcm(*D)) % 40 == 0):
+            continue
+        js = [j for j in range(1, n // 2) if gcd(j, n // 2) == 1]
+        js = js if len(js) <= 40 else rng.sample(js, 40)
+        w, m = rank_check_aur(n, D, js, rng)
+        cnta += len(js)
+        if w < lowa:
+            lowa, wna = w, n
+    ok &= lowa > 1e-6
+    print(f"  the same when sqrt(10) lies in the field, n <= 1000: {cnta} systems; smallest ratio of singular values {lowa:.3e} (n = {wna}); all of full rank: {lowa > 1e-6}")
     return ok
 
 

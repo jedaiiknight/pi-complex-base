@@ -2,9 +2,14 @@
 
 Status: worked out and written down on 29 December 2026. The proofs use three classical theorems (Baker,
 Bang, Kummer theory) and are otherwise elementary. Their ingredients were checked by computer
-(`base10_check.py`, section 6). Nobody other than the author has read this note. Its last theorem, which claims
-the general case, was found on the afternoon the note was written and is its least checked part: until someone
-qualified has read section 8, treat that theorem as a claim.
+(`base10_check.py`, section 6). No mathematician has read this note. Its last theorem, which claims the general
+case, was found on the afternoon the note was written and is its least checked part: until someone qualified has
+read section 8, treat that theorem as a claim.
+
+Revised later the same day after an independent check by a second AI instance, which was given only this note
+and told to find the error. It went through every lemma, re-tested them with programs of its own, found no error
+in any step of the proofs, and found seven slips and gaps in the wording, corrected here (end of section 6).
+That check is not a substitute for a qualified reader.
 
 ## 1. The question and the results
 
@@ -38,7 +43,8 @@ numerators, and for b = 10 the numerators of a formula (1) for any number are un
 **Theorem 3 (roots of the base, all roots of unity).** Call a prime p *bad for n* if p ∤ 10 and p^κ divides n,
 where κ = κ_p is the exponent of p in 10^(p−1) − 1 (κ_3 = 2, κ_487 = 2, otherwise κ_p = 1 for p < 1000). Call
 an order d *blocked for n* if every prime p with ord_p(10) = d is bad for n. If no order is blocked for n,
-then n is settled. (For even n and d ≡ 20 mod 40 the condition is slightly stronger, see the end of section 4.)
+then n is settled. (For even n and d ≡ 20 mod 40, d also counts as blocked when one of the two Aurifeuillean
+factors of Φ_d(10), with the prime factors of d removed, divides n; see the end of section 4.)
 Examples: every n = 2^a 5^b; every n prime to 3 · 11 · 37 · 101 · 9091 · 9901 · … that is not divisible by
 a whole "period class" such as 7 · 13, 41 · 271 or 73 · 137; and such n times 3.
 
@@ -107,7 +113,8 @@ at most φ(N)/φ(D') times. Since (√10 − 1)^φ(D') > r (because φ(D') ≥ r
 prime occurs. ∎
 
 **Lemma W (primes that divide n).** Let p be odd, p ∤ 10, s = v_p(n) ≥ 1, κ = κ_p, and let 𝔓 lie above p.
-Let τ be the root of unity of order prime to p with τ ≡ Y mod 𝔓, and for ξ in μ_(p^s) put
+Let τ be the root of unity of order prime to p with τ ≡ Y mod 𝔓 (in every use below it is the part of order
+prime to p of a member of S, so it lies in K), and for ξ in μ_(p^s) put
 f(ξ) = v_𝔓(Y − τξ) / v_𝔓(p). Write λ_i = 1/(p^(i−1)(p − 1)), the valuation of 1 − η for η of order p^i.
 
 (a) If s < κ, there is ξ_0 with f(ξ_0) = κ − s and f(ξ) = λ_i when ξ/ξ_0 has order p^i, i ≥ 1. The sums
@@ -125,9 +132,11 @@ of 10, g = 10/τ^n lies in 1 + p^κ Z_p and not in 1 + p^(κ+1) Z_p, and w^(p^s)
 congruent to 1, with the same property. If the valuation t of x − 1 exceeds 1/(p − 1), that of x^p − 1 is
 t + 1; if it is smaller, p t. (a) g_1 is a p^s-th power in Z_p, of an element w_* with v(w_* − 1) = κ − s ≥ 1,
 and w = w_* ξ_0 for some ξ_0 in μ_(p^s); so v(w − ξ) = v(w_* − ξ/ξ_0), which is κ − s for ξ = ξ_0 and
-v(1 − ξ/ξ_0) otherwise. (b) g_1 = g_2^(p^(κ−1)) with v(g_2 − 1) = 1, and a p^m-th root w_0 of g_2 has
-v(w_0 − 1) = p^(−m), by descending the rule just stated; w = w_0 ξ_0 and v(w_0 − η) = min(p^(−m), λ_i), where
-λ_i > p^(−m) exactly for i ≤ m and equality never holds. The character sums follow from the Ramanujan sums
+v(1 − ξ/ξ_0) otherwise. (b) g_1 = g_2^(p^(κ−1)) with g_2 in Z_p and v(g_2 − 1) = 1. Since w^(p^s) = g_1,
+w^(p^m) = g_2 θ with θ in μ_(p^(κ−1)); choose ξ_0 in μ_(p^s) with ξ_0^(p^m) = θ and put w_0 = w/ξ_0, a p^m-th
+root of g_2 congruent to 1. By descending the rule just stated, v(w_0 − 1) = p^(−m). So w = w_0 ξ_0 and
+v(w − ξ) = v(w_0 − η) with η = ξ/ξ_0, which is p^(−m) for η = 1 and min(p^(−m), λ_i) for η of order p^i,
+i ≥ 1, where λ_i > p^(−m) exactly for i ≤ m and equality never holds. The character sums follow from the Ramanujan sums
 Σ_(η of order p^i) χ(η), equal to p^(i−1)(p − 1), −p^(i−1) or 0. They are not zero in (a) because 1/(p − 1) is
 not an integer. (c) For ξ' in μ_(p^s), which lies in H, let σ be the automorphism over K with σ(Y) = ξ'Y.
 Lemma V at σ^(−1)𝔓 reads Σ_ξ e(τξ) f(ξ/ξ') = 0. These p^s equations say that the convolution of e with f
@@ -174,11 +183,28 @@ Lemma V the members of S congruent to Y mod 𝔓 are of the form ζ_0 ξ, ξ of 
   contradiction. ∎
 
 The hypothesis is used only to find, for each ζ_0, a prime below Y − ζ_0 that has ord_p(10) = D' and is not
-bad. When H = μ_n every prime with ord_p(10) = D' is available (Lemma P). When n is even and 40 | N, the
-primes available for ζ_0 are those of one of the two factors √10 ∓ ω of 10 − ζ_0^n. That matters only for
-D' ≡ 20 mod 40, where these are the two Aurifeuillean factors of Φ_(D')(10) (for D' = 20: 3541 and 27961), and
-there "blocked" must be read as: one of the two factors has only bad primes. If n = 2^a 5^b no prime is bad
-and nothing needs checking.
+bad. When H = μ_n every prime with ord_p(10) = D' is available (Lemma P). When n is even and 40 | N, so that
+H = μ_(n/2), the norm of Y − ζ_0 to K is ±(√10 − ω) with ω = ζ_0^(n/2), and the available primes are those
+below √10 − ω. Its conjugates over Q are the numbers χ(a)√10 − ω^a, χ the quadratic character of Q(√10).
+
+- If √10 does not lie in Q(ω), some automorphism fixes ω and sends √10 to −√10. So √10 + ω is, up to sign, a
+  conjugate of √10 − ω and the two have the same norm. Their product is 10 − ω², whose norm is a power of
+  Φ_(D')(10), so every prime with ord_p(10) = D' is available.
+- If √10 lies in Q(ω), then 40 divides the order of ω. That order is then even, so it is 2D', and 20 | D'. If
+  40 | D', the automorphisms with a ≡ 1 + D' mod 2D' send ω to −ω and fix √10, because a ≡ 1 mod 40; the
+  conclusion is the same.
+- If D' ≡ 20 mod 40, the automorphisms that send ω to −ω have a ≡ 21 mod 40 and χ(21) = −1, and those that fix
+  ω fix √10. So √10 + ω is not conjugate to √10 − ω. Pairing a with a + D' shows that the norms of √10 − ω and
+  √10 + ω are A² and B², where A is the product of the √10 − ω^a over the a mod 2D' with χ(a) = 1, B the
+  product over those with χ(a) = −1, and AB = Φ_(D')(10). These are the two Aurifeuillean factors (for
+  D' = 20: 3541 and 27961).
+
+So only D' ≡ 20 mod 40 needs care, and there "blocked" must be read as: A or B, with the prime factors of D'
+removed, divides n. If neither does, each of A and B has a prime p, not dividing D' and so with
+ord_p(10) = D', whose exact power in it does not divide n; that power is at most p^(κ_p), so p is not bad, and
+it is available for whichever factor belongs to ζ_0. For
+even n and D' ≡ 20 mod 40 the order 2D' of ω divides N, so 40 | N and this reading is always the right one.
+If n = 2^a 5^b no prime is bad and nothing needs checking.
 
 ## 5. Proof of Theorem 4
 
@@ -227,7 +253,7 @@ apply.
 
 ## 6. Checks by computer
 
-`python3 base10_check.py` (sympy, mpmath and numpy; under a minute) prints:
+`python3 base10_check.py` (sympy, mpmath and numpy; a minute or two) prints:
 
 - a: the primes p with ord_p(10) = d for d ≤ 24, the exponents κ_p, and the blocked orders for n ≤ 100;
 - b: five tests of Lemma W through units. (Y − ζ)/(Y − ζ') is a unit exactly when the lemma says the two
@@ -238,24 +264,45 @@ apply.
   has no primitive prime; in base √2 with eighth roots it finds π = −4 arg(1 − ζ_8/√2), the classical binary
   formula. In base 10^(1/n) it finds nothing in fifteen cases with n = 1, 2, 3, 4, 5, 6, 9, 11;
 - d: the numbers A_j, B_j, γ_j and the determinant used in section 5;
-- e: for section 8. The orders that can be blocked for some n ≤ 10^6 (1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 18); the
-  sizes used in Lemma L; the criteria (C) and (C') for all 230,536 root degrees n ≤ 10^6 that have a blocked or
-  linked order (the largest value, in units of the bound, is 0.074, at n = 11); and, for n ≤ 400, a numerical
-  cross-check that does not use Lemma D: for each of 9,222 pairs (n, j) with j prime to n, the equations of
-  Lemma A, set up for a few dozen automorphisms, have no solution but zero (smallest ratio of singular values
-  0.006).
+- e: for section 8. The orders that can be blocked for some n ≤ 10^6 (1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 18,
+  and 20 for even n, through its Aurifeuillean factors 3541 and 27961); the sizes used in Lemma L; the criteria
+  (C) and (C') for all 230,536 root degrees n ≤ 10^6 that have a blocked or linked order (the largest value, in
+  units of the bound, is 0.074, at n = 11); and two numerical cross-checks that do not use Lemmas D and D'. For
+  n ≤ 400 and each of 9,222 pairs (n, j) with j prime to n, the equations of Lemma A, set up for a few dozen
+  automorphisms, have no solution but zero (smallest ratio of singular values 0.006). For the even n ≤ 1000
+  with √10 in the field, the same holds for 240 pairs (n, j) with j prime to n/2 (smallest ratio 0.025).
 
 A search that finds nothing proves nothing; part c is there to catch a wrong theorem, not to support a right
 one. Parts a, b and d check the statements the proofs rest on, and part e checks the conclusion of Lemma D by
 other means.
 
+**Independent check, 29 December 2026.** A second AI instance was given this note without its history and
+asked to find the error. Working with programs of its own (it did not use `base10_check.py`), it reported no
+error in any step. Among the things it confirmed: Lemma W, through Newton polygons, for p = 3, 7, 11, 13, 37
+and 487; the two Aurifeuillean factors at d = 20, 60, 100 and 140, from the Galois action; the counts and the
+largest values of (C) and (C') up to n = 10^6; and, from the full systems of equations of Lemma A rather than
+a sample, that the only solution is zero in every part with j prime to |H|, for all n ≤ 400 that have a
+blocked order and for n = 220, 360, 440, 720 and 880. It also checked that the argument does not prove too
+much. In base 2 and base 3, where relations exist, it fails at a named hypothesis each time: 2^6 − 1 has no
+primitive prime; √2 − ζ_8 is a unit; Φ_2(3) = 4 has only the prime 2, and (C) is false there.
+
+Its corrections, made in this version: the range of the inequality φ(d) ≥ d^(2/3) in Lemma L (d > 42, not
+d > 30); the argument at the end of section 4, which had only been asserted; the order 20, missing from the
+list in part e; two steps of Lemma W and two of Lemmas D and L, spelled out; "five lemmas" in section 8; and a
+wrong remark in section 7, which said that relations exist for all bases 2^s − 1 (they are known only for
+2 and 3). The statement of Theorem 3 now spells out its extra condition for d ≡ 20 mod 40; no theorem claims
+more or less than before.
+
 ## 7. What is left, and earlier work
 
-**What is left.** A referee, first of all. Theorem 5 rests on Lemmas S, I, D and L of section 8, each of them
-short; an error in any one would bring the result back to Theorem 4. Beyond that: other bases (the method
-needs a base that is not a proper power, for Lemma K, and Bang's theorem without exceptions, which fails for
-2 and for the bases 2^s − 1, where relations do exist); other constants, such as log 2 and log 5, added to the
-independent set; and formulas of higher degree, about which nothing is said here.
+**What is left.** A qualified referee, first of all. Theorem 5 rests on Lemmas S, I, D, D' and L of section 8,
+each of them short; an error in any one would bring the result back to Theorem 4. Beyond that: other bases.
+The method needs a base that is not a proper power (Lemma K); Bang's theorem without exceptions, which fails
+for base 2 and, at order 2, for the bases 2^s − 1; every prime it uses to be odd, which holds here only because
+2 divides 10; and the sizes in Lemmas P and L, which are specific to 10. Relations do exist in base 2 and in
+base 3, where √2 − ζ_8 and √3 − ζ_12 are roots of unity. Whether any other base has one is not settled here.
+Also left: other constants, such as log 2 and log 5, added to the independent set; and formulas of higher
+degree, about which nothing is said here.
 
 **Earlier work.**
 
@@ -288,7 +335,7 @@ independent set; and formulas of higher degree, about which nothing is said here
 
 ## 8. Every root degree (Theorem 5)
 
-The proof is by induction on n. It uses sections 2 to 4 and four lemmas. Relations are now allowed complex
+The proof is by induction on n. It uses sections 2 to 4 and five lemmas (S, I, D, D' and L). Relations are now allowed complex
 values: e is a *complex relation* if Σ_ζ e_ζ ⊗ (1 − ζ/Y) = 0 in the multiplicative group of the algebraic
 numbers tensored with C. Complex relations form the complex span of the integer ones, and Lemmas V, W and A,
 being linear, hold for them. n is settled exactly when 0 is the only complex relation.
@@ -341,7 +388,7 @@ k ≡ j mod n, and for k ≡ j mod n, ê(k) = X(k) := Σ_ω y_ω ζ_ω^k. So |ê
 period nD. For k = j + nt, X(k) = Σ_ω (y_ω ζ_ω^j) ω^t is a combination of |Ω| different characters of Z/D, so
 by Parseval the mean of |X(j + nt)|² over t is Σ|y_ω|² ≥ ‖y‖²/|Ω|. Choose t_0 with |X(M)| ≥ ‖y‖/√|Ω|,
 M = j + nt_0. Since M is prime to n, g = gcd(M, nD) divides D and is prime to n, so g ≤ h, and there is an
-a prime to nD with ag ≡ M mod nD. In (4) with this a and r = g, the term k = g equals X(M)/(g Y^g). The
+a prime to nD with ag ≡ M mod nD (M/g is a unit modulo nD/g, and units lift to units modulo nD). In (4) with this a and r = g, the term k = g equals X(M)/(g Y^g). The
 other terms have |k| = nt − g or nt + g with t ≥ 1, and each is at most ‖y‖/(|k| Y^|k|) in absolute value;
 since Y^n = 10, their sum is at most ‖y‖ (Y^g/(n − g) + Y^(−g)/(n + g))/9. Hence
 
@@ -372,12 +419,13 @@ same holds for each Aurifeuillean factor of Φ_d(10), freed of the prime factors
 Proof. (i), (ii): for d ≤ 60, and for the Aurifeuillean factors with d = 20 and 60, by computation
 (`base10_check.py e`; the smallest value in (i) is 11/(2√3) = 3.175, at d = 2). For larger d use
 Φ_d(10) ≥ 9^φ(d), each Aurifeuillean factor ≥ (√10 − 1)^φ(d), Φ*_d ≥ Φ_d(10)/d and φ(d) ≥ d^(2/3) (true
-for d > 30). (iii): let B_1, …, B_m be the blocked orders. The numbers Φ*_(B_i), or the Aurifeuillean factors
+for d > 42; the exceptions are 2, 3, 4, 6, 10, 12, 18, 24, 30 and 42, because φ(d)/d^(2/3) is multiplicative
+and only its factors at 2, 4 and 3 are below 1). (iii): let B_1, …, B_m be the blocked orders. The numbers Φ*_(B_i), or the Aurifeuillean factors
 in their place, are pairwise coprime and divide n, D divides Π B_i, and |Ω| ≤ Σ_i Σ_(d | B_i) φ(d) = Σ B_i
-≤ Π (1 + B_i). So n ≥ 3.17 · D √|Ω| by (i). In (C), h ≤ D gives h/n ≤ 1/3.17, so Y^(2h) ≤ 10^(0.631) < 4.28
-and n − h ≥ 0.684 n, and the left side is at most 7.25 · √|Ω| h/n ≤ 2.29 < 9. In (C') put v = 2h/n ≤ 4D/n;
-the left side is √(2|Ω|) · v · (10^v/(1 − v) + 1/(1 + v)), and for n ≥ 12 D√|Ω| it is at most
-(5.66/12) · 3.98 = 1.88 < √10 − 1 = 2.16. And n ≥ 12 D√|Ω| holds there: n is even and nD is divisible by 5; if
+≤ Π (1 + B_i). So n ≥ 3.17 · D √|Ω| by (i). In (C), h ≤ D gives h/n ≤ 1/3.17, so h < n, Y^(2h) ≤ 10^(0.631)
+< 4.28 and n − h ≥ 0.684 n, and the left side is at most 7.26 · √|Ω| h/n ≤ 2.29 < 9. In (C') put
+v = 2h/n ≤ 4D/n; the left side is √(2|Ω|) · v · (10^v/(1 − v) + 1/(1 + v)). For n ≥ 12 D√|Ω| we have v ≤ 1/3,
+so h < n/2, and the left side is at most (5.66/12) · 3.98 = 1.88 < √10 − 1 = 2.16. And n ≥ 12 D√|Ω| holds there: n is even and nD is divisible by 5; if
 5 | n then 10 Π Φ*_(B_i) divides n and n ≥ 31.7 D√|Ω|; if not, 5 divides some B_i, and by (ii)
 n ≥ 2 · 6 · D√|Ω|. ∎
 
@@ -389,6 +437,13 @@ whose hypotheses hold by Lemma L. So e = 0, and n is settled by Lemma 0. ∎
 Checks of this section by computer: section 6, part e. In addition, a search for integer relations among π
 and the angles arg(1 − ζ/Y), with coefficients up to 1000, found none for n = 9 with ζ of order dividing 36
 and for n = 11 with ζ of order dividing 44, two cases in which valuations alone do not decide.
+
+A later search by lattice reduction (LLL on the real and imaginary parts of πi and of all the L_ζ with
+ζ^M = 1, to 9(M + 1) digits) found no relation for (n, M) = (9, 36), (11, 44), (18, 36), (22, 44), (27, 54),
+(33, 66), (36, 72), (37, 111) and (45, 90), in each of which the roots of unity of order dividing M include
+all of E(n), nor for (n, M) = (2, 80), (2, 120), (4, 80), (6, 120), (8, 40), (10, 40), (20, 80) and (40, 40),
+where √10 lies in the field. A relation that it missed would need a coefficient vector longer than 7 · 10^15.
+The search program is not yet in this repository.
 
 ## 9. References
 
