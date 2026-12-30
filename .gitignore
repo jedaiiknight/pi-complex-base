@@ -5,6 +5,12 @@ gbbp3s
 gbbp4
 gbbp4s
 *.o
+gpp/gpp2
+gpp/gpp2x
+gpp/gpp2f
+gpp/sfgen
+*.bin
+*.part
 
 # state files of runs in progress
 *.state

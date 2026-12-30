@@ -43,7 +43,7 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | --- | --- |
 | `WRITEUP.md` | The formulas, the proof, the method, every check, related work and open questions. |
 | `UNIQUENESS.md` | Unreviewed note: a proof that the formula for π is the only one of its kind in base −2 + i, for numerators of any period. |
-| `ERROR_BOUNDS.md` | Unreviewed note: why the printed digits are right. Error bounds for the programs, including faster ones that are not in this repository yet. |
+| `ERROR_BOUNDS.md` | Unreviewed note: why the printed digits are right. Error bounds for the programs, including the faster ones in `gpp/`. |
 | `PRIOR_WORK.md` | Unreviewed note: the earlier work that was found, what is new here and what is not. |
 | `BASE10.md` | Unreviewed note: why π has no BBP-type formula of degree 1 in base 10 with period up to 100, and a claimed proof for every period. |
 | `base10_check.py` | Computer checks for `BASE10.md` (needs sympy, mpmath and numpy; a minute or two). |
@@ -53,6 +53,7 @@ Corrections and pointers to earlier work are welcome: please open an issue.
 | `complex_base_far.py` | Driver for far positions. Compiles the C program, splits the sum into pieces, keeps a state file so a run can resume, prints the digits. |
 | `gbbp4.c` | The fast program for base −2 + i. Three builds from one file: AVX-512 IFMA; ARM (Apple silicon) in double precision with fused multiply-adds; any other 64-bit machine. Includes a slow reference routine (`ref`). |
 | `gbbp3.c` | The program for base −3 + i, and an older path for base −2 + i. |
+| `gpp/` | Unreviewed: the faster program `gpp2.c`, which needs one long power for every prime power instead of one for every term, with its drivers, table builder, checker and tests. Position 10^13 took it 46 minutes on a Mac mini (M4, 10 threads), where `gbbp4.c` took 10 h 48 min. See [gpp/README.md](gpp/README.md). |
 | `compare_runs.py` | Compares two runs at shifted positions piece by piece. |
 | `pi_bench.py` | Speed benchmark and hardware check: recomputes published pieces and compares the sums. |
 | `complex_base_pi_check.py`, `gbbp.c` | The original checks of the formulas and of the extraction at positions below 2^30. |
@@ -77,6 +78,8 @@ python3 compare_runs.py results/pi_1e13_run1_sums.txt 10000000000000 results/pi_
 The first line takes a few seconds and prints the digits from position 1,000,000,000 with a spot check. The second is a full run at 10^12, about 2 hours on two cores with AVX-512 IFMA; it can be stopped and restarted. The third and fourth repeat the piece-by-piece confirmation of the 10^12 and 10^13 results from the saved sums; each takes a second.
 
 Positions must be below 2^44 for the fast program.
+
+The faster program in `gpp/` has its own instructions and tests: [gpp/README.md](gpp/README.md). It takes positions below 2^47.
 
 ## Benchmark and hardware check
 

@@ -3,8 +3,11 @@
 Status: written out in full on 29 December 2026. It has been checked by computer where a check is possible
 (section 7) but has not been read by anyone other than its author.
 
-Of the programs it describes, only gbbp4.c is in this repository so far. The faster ones (gpp1.c, gpp2.c, gfar.py,
-gcompare.py, certified_reader.py) will be added once their run at position 10^13 has been confirmed.
+Of the programs it describes, gbbp4.c is in the main folder. gpp2.c, gfar.py, gcompare.py and
+certified_reader.py were added on 30 December 2026 in the folder gpp/, in a later version than the one this note
+was written for: gpp/README.md says what was added since. Those additions change how the exact residues are
+found, not the rounding step of section 4. gpp1.c is not in the repository; gpp2.c built with -DGPP_NOFP does
+the same job.
 
 Notation: β = −2 + i, |β| = √5. For a position P put n = P − 1. For a constant
 C = Σ_{k≥1} c_k / (k β^k) with numerators c_k ∈ Z[i] that depend only on k mod 4, the digits of C from
