@@ -71,16 +71,28 @@ The power loops have forms for AVX-512 and for ARM NEON and a portable one. Posi
 
 Two runs at positions P and P + 13, each with the checks on (`runpair.sh`), compared by `gcompare.py`: every
 piece of the second run must equal β¹³ times the same piece of the first plus the thirteen new terms, within
-rounding, and the digits must agree where they overlap. The two runs check each other's powers and catch a
-fault that hits a single prime. They cannot check each other's sums over the multiples, because those are the
-same in both runs; that is what the checks as it goes and `sfcheck.py` are for. The number of prime powers
-found must equal the known count. For a new version of the program, one run with `gfar.py --exact`
-(whole-number arithmetic for every prime, several times slower) is the stronger test.
+rounding, and the digits must agree where they overlap. The two runs check each other's powers, and they catch
+a one-off fault: one that does not repeat in the other run, such as a fault of the machine, even if it hits a
+single prime. They cannot check each other's sums over the multiples, because those are the same in both runs:
+a fault of the program in such a sum repeats in the second run and passes the comparison. That is what the
+checks as it goes and `sfcheck.py` are for. The number of prime powers found must equal the known count. For a
+new version of the program, one run with `gfar.py --exact` (whole-number arithmetic for every prime, several
+times slower) is the stronger test, and the only one that tests every sum.
 
-What the checks do not find: a fault in a single prime that is not in the sample (the second run finds that),
-and anything that is wrong in the plain whole-number routines themselves, which are the reference. Those were
-compared with exact rational arithmetic and with the term-by-term program at smaller positions
-([ERROR_BOUNDS.md](../ERROR_BOUNDS.md), section 7), and `gselftest.py`'s fingerprints come from them.
+What the checks do not find: a fault in a single prime that is not in the sample, unless it is a one-off, which
+the second run finds; and anything that is wrong in the plain whole-number routines themselves, which are the
+reference. Those were compared with exact rational arithmetic and with the term-by-term program at smaller
+positions ([ERROR_BOUNDS.md](../ERROR_BOUNDS.md), section 7), and `gselftest.py`'s fingerprints come from them.
+
+How small a fault the sample can miss was measured on 30 December 2026 with the build that plants faults
+(`-DGPP_FAULTS`). In 1,500 trial runs with about 1 to 7,000 wrong primes planted, the share of runs that the
+sample stopped followed the sampling formula: 51% with about 700 wrong primes, 95% with about 3,000 and every
+run with about 7,000. One wrong prime planted in both runs of a pair at position 10^9 passed everything: both
+runs finished, `gcompare.py` printed "both runs agree", and the digits were wrong. The same fault in one run
+only was reported as a piece that disagrees. So a fault of the program in the sums that touches F primes
+passes a pair with probability about (1 − 1/1024)^(2F): 50% near F = 355 and 5% near F = 1,530. The result at
+10^13 below does not rest on the sample, because a whole run in exact arithmetic was compared with it piece by
+piece.
 
 ## What was run (30 December 2026, a Mac mini with an M4 chip)
 

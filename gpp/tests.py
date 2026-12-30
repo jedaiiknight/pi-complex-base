@@ -16,7 +16,8 @@ About two minutes with 2 threads. Needs a C compiler, and numpy for sfcheck.py.
  5. faults put in on purpose, with a build that has -DGPP_FAULTS: each must stop the run with exit code 4,
     and without the checks each must run through with wrong sums
  6. one single wrong prime: the sample is expected to miss it, and the sums must be far outside rounding
-    (which is what a second run at a shifted position catches)
+    (a second run at a shifted position catches such a fault when it is a one-off; a fault that repeats in
+    both runs passes the comparison: see README.md, "How a result is confirmed")
  7. two whole runs at positions 10^9 and 10^9 + 13 with gfar.py, compared by gcompare.py
 """
 import argparse
