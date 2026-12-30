@@ -28,12 +28,14 @@ numerators follow; π is one of them.
 | `runpair.sh` | Runs such a pair from start to finish; can be interrupted and started again. |
 | `gselftest.py` | Six short ranges at position 10^13 against stored fingerprints (well under a minute). |
 | `tests.py` | All the tests that need only this folder (about two minutes): see its heading. |
+| `faulttest.py` | Plants faults at set rates (about one minute; `--trials 200` for the 1,500 trials quoted below): how often the sample stops a run, and what a pair of runs cannot see. |
 
 ## How to run it
 
 ```
 python3 gselftest.py                      # compiles gpp2 and tries it
 python3 tests.py                          # the full tests
+python3 faulttest.py                      # faults planted on purpose: what the checks catch and what they miss
 cc -O3 -o sfgen sfgen.c
 ./sfgen 4224 3300000 4 sf_deep.bin        # check points for positions up to about 10^13: 209 MB, 16 to 25 minutes
 python3 sfcheck.py sf_deep.bin            # test the file against the definition
@@ -84,8 +86,8 @@ the second run finds; and anything that is wrong in the plain whole-number routi
 reference. Those were compared with exact rational arithmetic and with the term-by-term program at smaller
 positions ([ERROR_BOUNDS.md](../ERROR_BOUNDS.md), section 7), and `gselftest.py`'s fingerprints come from them.
 
-How small a fault the sample can miss was measured on 30 December 2026 with the build that plants faults
-(`-DGPP_FAULTS`). In 1,500 trial runs with about 1 to 7,000 wrong primes planted, the share of runs that the
+How small a fault the sample can miss was measured on 30 December 2026 by `faulttest.py --trials 200`, with
+the build that plants faults (`-DGPP_FAULTS`). In 1,500 trial runs with about 1 to 7,000 wrong primes planted, the share of runs that the
 sample stopped followed the sampling formula: 51% with about 700 wrong primes, 95% with about 3,000 and every
 run with about 7,000. One wrong prime planted in both runs of a pair at position 10^9 passed everything: both
 runs finished, `gcompare.py` printed "both runs agree", and the digits were wrong. The same fault in one run
