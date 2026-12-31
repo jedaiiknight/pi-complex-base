@@ -155,6 +155,11 @@ Now |Φ_m(A)| ≥ (|A| − 1)^φ(m), and φ(m) ≥ P(m) − 1.
    the roots of unity of order dividing 8, 12, 16, 20, 24, 28 and 32: it finds the known relation each time,
    and no second one with coefficients up to 10^6.
 
+**Lean check.** The folder [`lean/`](lean/) holds a machine-checked proof, in Lean 4 with Mathlib, of the
+formula in (c) (the series really sums to π, exactly), the closing step of section 3, the factorisations
+above, the twenty norms of section 4 and the determinant in (d). Baker's theorem and Lemmas A and B are not
+formalised there; see [`lean/README.md`](lean/README.md).
+
 One trap, for anyone repeating step 5: the absolute values alone satisfy more relations, for example
 |α_1| |α_i| = |α_{−i}|. These are not relations between the numbers themselves:
 α_1 α_i / α_{−i} = (−2 − i)/(−2 + i) has absolute value 1 and is not a root of unity.
